@@ -3,17 +3,17 @@
 {% block main_wrap %}w-full px-4 py-4 lg:px-6{% endblock %}
 {% block content %}
 <div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
-  <div class="order-2 min-w-0 space-y-4 lg:order-1">
+  <div class="order-2 min-w-0 max-w-full space-y-4 lg:order-1">
     {% include "components/editor_header.html" %}
 
     <form id="editor-form" class="space-y-4">
       <input type="hidden" name="doc_id" value="{{ selected_id }}">
       {% include "components/editor_metadata.html" %}
 
-      <section class="rounded-2xl border border-porvenir-line bg-porvenir-white shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-porvenir-line px-5 py-3">
+      <section class="min-w-0 overflow-hidden rounded-2xl border border-porvenir-line bg-porvenir-white shadow-sm">
+        <div class="min-w-0 border-b border-porvenir-line px-5 py-3">
           <h2 class="text-sm font-medium text-porvenir-green">Documento</h2>
-          <p class="text-xs text-porvenir-body">Lee y edita el Markdown antes de validar.</p>
+          <p class="mt-1 text-xs leading-5 text-porvenir-body">Lee y edita el Markdown antes de validar.</p>
         </div>
         <label class="sr-only" for="body">Contenido del documento</label>
         <textarea id="body" name="body" rows="16" class="studio-editor w-full border-0 bg-transparent px-5 py-4 text-porvenir-dark outline-none">{{ body }}</textarea>
