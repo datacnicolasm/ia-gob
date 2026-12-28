@@ -9,6 +9,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from src.auth import get_user_context
+from src.config import APP_VERSION
 from src.routers import admin, audit, dashboard, editor, session
 from src.seed import seed_if_needed
 from src.web import render_page
@@ -25,7 +26,7 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="KnowledgeOps Platform", lifespan=lifespan)
+app = FastAPI(title="KnowledgeOps Platform", version=APP_VERSION, lifespan=lifespan)
 app.include_router(dashboard.router)
 app.include_router(session.router)
 app.include_router(editor.router)

@@ -14,6 +14,7 @@ PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR: Path = PROJECT_ROOT / "templates"
 SEED_DATA_DIR: Path = PROJECT_ROOT / "seed_data"
 
+APP_VERSION: str = "0.1.0"
 APP_ENV: str = os.getenv("APP_ENV", "local").strip().lower()
 VOLUME_BASE_PATH: Path = Path(os.getenv("VOLUME_BASE_PATH", "./local_volumes")).expanduser()
 DEV_USER_EMAIL: str = os.getenv("DEV_USER_EMAIL", "admin@empresa.com").strip().lower()
