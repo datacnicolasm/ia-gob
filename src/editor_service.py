@@ -17,6 +17,8 @@ def load_editor_state(kb_id: str, doc_id: str | None, user_email: str, role: str
         return None
     documents = kb["documents"]
     selected_id = doc_id or (documents[0]["doc_id"] if documents else "")
+    # El encabezado muestra nombre, estado y salud del archivo abierto.
+    selected = next((item for item in documents if item["doc_id"] == selected_id), None)
     metadata = DocumentMetadata(kb_id=kb_id, doc_id=selected_id)
     body = ""
     if selected_id:
@@ -25,6 +27,7 @@ def load_editor_state(kb_id: str, doc_id: str | None, user_email: str, role: str
         "kb": kb,
         "documents": documents,
         "selected_id": selected_id,
+        "selected": selected,
         "metadata": metadata,
         "body": body,
     }

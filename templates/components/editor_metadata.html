@@ -1,0 +1,45 @@
+{% set status_options = [
+  ("", "Selecciona"),
+  ("draft", "Borrador"),
+  ("in_review", "En revisión"),
+  ("published", "Publicado"),
+  ("archived", "Archivado")
+] %}
+{% set access_options = [
+  ("", "Selecciona"),
+  ("internal", "Interno"),
+  ("restricted", "Restringido"),
+  ("confidential", "Confidencial")
+] %}
+{# Los metadatos quedan plegados para que el texto del documento sea el foco. #}
+<details class="rounded-2xl border border-porvenir-line bg-porvenir-white shadow-sm">
+  <summary class="cursor-pointer px-5 py-3 text-sm font-medium text-porvenir-green">Metadatos de gobierno</summary>
+  <div class="grid grid-cols-1 gap-3 border-t border-porvenir-line px-5 py-4 md:grid-cols-2 xl:grid-cols-3">
+    <label class="text-sm text-porvenir-body">Título
+      <input name="title" value="{{ metadata.title }}" class="mt-1 w-full rounded-md border border-porvenir-line px-3 py-2 text-porvenir-dark">
+    </label>
+    <label class="text-sm text-porvenir-body">Dueño
+      <input name="owner" value="{{ metadata.owner }}" class="mt-1 w-full rounded-md border border-porvenir-line px-3 py-2 text-porvenir-dark">
+    </label>
+    <label class="text-sm text-porvenir-body">Estado
+      <select name="status" class="mt-1 w-full rounded-md border border-porvenir-line px-3 py-2 text-porvenir-dark">
+        {% for value, label in status_options %}
+        <option value="{{ value }}" {% if metadata.status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="text-sm text-porvenir-body">Ciclo de revisión (días)
+      <input name="review_cycle_days" value="{{ metadata.review_cycle_days }}" class="mt-1 w-full rounded-md border border-porvenir-line px-3 py-2 text-porvenir-dark">
+    </label>
+    <label class="text-sm text-porvenir-body">Nivel de acceso
+      <select name="access_level" class="mt-1 w-full rounded-md border border-porvenir-line px-3 py-2 text-porvenir-dark">
+        {% for value, label in access_options %}
+        <option value="{{ value }}" {% if metadata.access_level == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="text-sm text-porvenir-body">Última revisión
+      <input type="date" name="last_reviewed" value="{{ metadata.last_reviewed }}" class="mt-1 w-full rounded-md border border-porvenir-line px-3 py-2 text-porvenir-dark">
+    </label>
+  </div>
+</details>

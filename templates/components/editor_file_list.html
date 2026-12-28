@@ -1,0 +1,37 @@
+{# Cada enlace recarga el estudio con el documento elegido. #}
+{% set status_labels = {
+  "draft": "Borrador",
+  "in_review": "En revisión",
+  "published": "Publicado",
+  "archived": "Archivado"
+} %}
+<aside class="rounded-2xl border border-porvenir-line bg-porvenir-white shadow-sm lg:sticky lg:top-4" aria-label="Archivos de la base">
+  <div class="border-b border-porvenir-line px-4 py-3">
+    <p class="text-xs uppercase tracking-[0.16em] text-porvenir-mid">{{ kb.kb_id }}</p>
+    <h2 class="mt-1 text-base font-semibold text-porvenir-green">Archivos</h2>
+    <p class="text-sm text-porvenir-body">{{ documents|length }} documento(s) de {{ kb.display_name }}</p>
+  </div>
+  <nav class="max-h-[70vh] overflow-y-auto p-2">
+    <ul class="space-y-1">
+      {% for doc in documents %}
+      <li>
+        <a href="/kb/{{ kb.kb_id }}/editor?doc_id={{ doc.doc_id }}"
+           class="block rounded-xl border px-3 py-2.5 {% if doc.doc_id == selected_id %}border-porvenir-yellow bg-porvenir-wash{% else %}border-transparent hover:bg-porvenir-surface{% endif %}"
+           {% if doc.doc_id == selected_id %}aria-current="page"{% endif %}>
+          <span class="block truncate text-sm font-medium {% if doc.doc_id == selected_id %}text-porvenir-green{% else %}text-porvenir-dark{% endif %}">{{ doc.title }}</span>
+          <span class="mt-0.5 block truncate text-xs text-porvenir-body">{{ doc.doc_id }}</span>
+          <span class="mt-1 flex items-center justify-between gap-2 text-xs text-porvenir-body">
+            <span>{{ status_labels.get(doc.status, doc.status) }}</span>
+            <span class="inline-flex items-center gap-1">
+              <span class="h-2 w-2 rounded-full {% if doc.traffic_light == 'green' %}bg-porvenir-leaf{% elif doc.traffic_light == 'yellow' %}bg-porvenir-yellow{% else %}bg-porvenir-orange{% endif %}"></span>
+              {{ doc.score }}/100
+            </span>
+          </span>
+        </a>
+      </li>
+      {% else %}
+      <li class="px-3 py-6 text-center text-sm text-porvenir-body">Esta base todavía no tiene documentos.</li>
+      {% endfor %}
+    </ul>
+  </nav>
+</aside>
