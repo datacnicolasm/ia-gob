@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.db_queries import insert_audit_event, list_audit_events
+from src.queries.audit import insert_audit_event, list_audit_events
 from src.documents import utc_now_iso
 
 

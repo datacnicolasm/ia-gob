@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>{% block title %}KnowledgeOps Platform{% endblock %}</title>
+  {% include "layouts/head.html" %}
+</head>
+<body class="bg-porvenir-surface text-porvenir-body min-h-screen">
+  <div class="h-1 bg-porvenir-yellow" aria-hidden="true"></div>
+  <div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-porvenir-dark/40 md:hidden" hidden></div>
+  {% include "components/mobile_header.html" %}
+
+  <div class="md:flex md:min-h-screen">
+    {% include "components/sidebar.html" %}
+    <main class="min-w-0 flex-1">
+      <div class="max-w-7xl mx-auto px-6 py-8">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+
+  {% include "layouts/sidebar_script.html" %}
+</body>
+</html>

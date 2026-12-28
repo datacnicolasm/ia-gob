@@ -6,7 +6,7 @@ from datetime import date, timedelta
 
 from src.auth import get_kb_permissions
 from src.config import EXPIRY_WARNING_DAYS
-from src.db_queries import get_kb, list_registry
+from src.queries.catalog import get_kb, list_registry
 from src.documents import list_kb_documents, load_silver_document
 from src.validator import validate_document
 

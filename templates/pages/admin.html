@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "layouts/base.html" %}
 {% block title %}Administración de permisos{% endblock %}
 {% block content %}
 <section class="mb-6">
@@ -36,6 +36,6 @@
 </div>
 
 <div id="permission-matrix">
-  {% include "partials/permission_matrix.html" %}
+  {% include "components/permission_matrix.html" %}
 </div>
 {% endblock %}

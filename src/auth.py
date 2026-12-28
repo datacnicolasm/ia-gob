@@ -20,13 +20,8 @@ from src.config import (
     SIMULATION_COOKIE_NAME,
     is_local_env,
 )
-from src.db_queries import (
-    add_group_member,
-    get_effective_permissions,
-    get_user,
-    list_users,
-    upsert_user,
-)
+from src.queries.rbac import add_group_member, get_effective_permissions
+from src.queries.users import get_user, list_users, upsert_user
 
 logger = logging.getLogger(__name__)
 

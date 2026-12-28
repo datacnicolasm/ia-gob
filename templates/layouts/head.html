@@ -1,0 +1,51 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/htmx.org@2.0.4"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          porvenir: {
+            orange: "#FC802A",
+            "orange-hover": "#FB6903",
+            yellow: "#FABC2D",
+            wash: "#FEF4DC",
+            green: "#3E6A27",
+            mid: "#517C13",
+            leaf: "#8BAF43",
+            white: "#FFFFFF",
+            surface: "#FAFAFA",
+            line: "#E9E9E9",
+            body: "#565656",
+            dark: "#404040"
+          }
+        }
+      }
+    }
+  }
+</script>
+<script>
+  try {
+    if (localStorage.getItem("knowledgeops.sidebarCollapsed") === "true") {
+      document.documentElement.classList.add("sidebar-collapsed");
+    }
+  } catch (err) {}
+</script>
+<style>
+  .app-sidebar {
+    width: 16rem;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease, width 0.2s ease;
+  }
+  html.sidebar-drawer-open .app-sidebar { transform: translateX(0); }
+  @media (min-width: 768px) {
+    .app-sidebar { position: sticky; transform: none; }
+    html.sidebar-collapsed .app-sidebar { width: 4.5rem; }
+    html.sidebar-collapsed .sidebar-label { display: none; }
+    html.sidebar-collapsed .sidebar-link { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
+    html.sidebar-collapsed .sidebar-collapse-icon { transform: rotate(180deg); }
+    html.sidebar-collapsed .app-sidebar .px-4 { padding-left: 0.75rem; padding-right: 0.75rem; }
+  }
+</style>

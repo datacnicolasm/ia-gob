@@ -1,0 +1,40 @@
+<nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Menú">
+  <ul class="space-y-1">
+    <li>
+      <a href="/"
+         class="sidebar-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm {% if request.url.path == '/' %}bg-porvenir-wash text-porvenir-green font-medium{% else %}text-porvenir-body hover:bg-porvenir-surface hover:text-porvenir-green{% endif %}"
+         {% if request.url.path == '/' %}aria-current="page"{% endif %}
+         title="Dashboard">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 13h7V4H4v9zm9 7h7V4h-7v16zM4 20h7v-5H4v5z"/>
+        </svg>
+        <span class="sidebar-label">Dashboard</span>
+      </a>
+    </li>
+    <li>
+      <a href="/audit"
+         class="sidebar-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm {% if request.url.path == '/audit' %}bg-porvenir-wash text-porvenir-green font-medium{% else %}text-porvenir-body hover:bg-porvenir-surface hover:text-porvenir-green{% endif %}"
+         {% if request.url.path == '/audit' %}aria-current="page"{% endif %}
+         title="Auditoría">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8M8 12h8M8 17h5M6 4h12a1 1 0 011 1v14l-3-2-3 2-3-2-3 2V5a1 1 0 011-1z"/>
+        </svg>
+        <span class="sidebar-label">Auditoría</span>
+      </a>
+    </li>
+    {% if user.role == "admin" %}
+    <li>
+      <a href="/admin"
+         class="sidebar-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm {% if request.url.path == '/admin' %}bg-porvenir-wash text-porvenir-green font-medium{% else %}text-porvenir-body hover:bg-porvenir-surface hover:text-porvenir-green{% endif %}"
+         {% if request.url.path == '/admin' %}aria-current="page"{% endif %}
+         title="Administración">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15.5A3.5 3.5 0 1012 8.5a3.5 3.5 0 000 7z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9c.3.6.9 1 1.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>
+        </svg>
+        <span class="sidebar-label">Administración</span>
+      </a>
+    </li>
+    {% endif %}
+  </ul>
+</nav>

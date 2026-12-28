@@ -23,4 +23,4 @@ def dashboard(request: Request):
     """Muestra KPIs y la tabla de bases visibles para el usuario efectivo."""
     user = get_user_context(request)
     payload = get_dashboard_payload(user.effective_email, user.role)
-    return render_page(request, "dashboard.html", user, payload)
+    return render_page(request, "pages/dashboard.html", user, payload)

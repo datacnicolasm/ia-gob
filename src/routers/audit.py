@@ -23,4 +23,4 @@ def audit_log(request: Request):
             if event["effective_email"] == user.effective_email
             or event["actor_email"] == user.effective_email
         ]
-    return render_page(request, "audit.html", user, {"events": events})
+    return render_page(request, "pages/audit.html", user, {"events": events})

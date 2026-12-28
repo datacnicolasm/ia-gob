@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from src.audit import record_event
-from src.db_queries import touch_kb
+from src.queries.catalog import touch_kb
 from src.documents import (
     load_silver_document,
     save_silver_document,

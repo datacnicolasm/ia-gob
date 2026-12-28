@@ -15,7 +15,7 @@ router = APIRouter()
 def admin_home(request: Request):
     """Muestra el panel de administración de permisos."""
     user = require_admin(request)
-    return render_page(request, "admin.html", user, get_admin_panel())
+    return render_page(request, "pages/admin.html", user, get_admin_panel())
 
 
 @router.post("/admin/users")
@@ -28,7 +28,7 @@ def admin_create_user(
     """Crea un usuario y refresca el panel."""
     user = require_admin(request)
     create_user(email, display_name, role, user.actor_email, user.effective_email)
-    return render_page(request, "admin.html", user, get_admin_panel())
+    return render_page(request, "pages/admin.html", user, get_admin_panel())
 
 
 @router.post("/admin/members")
@@ -41,7 +41,7 @@ def admin_assign_member(
     user = require_admin(request)
     assign_member(group_id, user_email, user.actor_email, user.effective_email)
     panel = get_admin_panel()
-    return render_partial(request, "partials/permission_matrix.html", panel)
+    return render_partial(request, "components/permission_matrix.html", panel)
 
 
 @router.post("/admin/permissions")
@@ -64,4 +64,4 @@ def admin_update_permissions(
         user.actor_email,
         user.effective_email,
     )
-    return render_partial(request, "partials/permission_matrix.html", get_admin_panel())
+    return render_partial(request, "components/permission_matrix.html", get_admin_panel())
