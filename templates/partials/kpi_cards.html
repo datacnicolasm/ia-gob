@@ -1,18 +1,19 @@
 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-  <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-    <p class="text-sm text-slate-500">KBs activas</p>
-    <p class="mt-2 text-3xl font-semibold text-ink">{{ kpis.active_kbs }}</p>
+  <article class="bg-porvenir-white rounded-2xl border border-porvenir-line p-5 shadow-sm">
+    <p class="text-sm text-porvenir-body">KBs activas</p>
+    <p class="mt-2 text-3xl font-semibold text-porvenir-green">{{ kpis.active_kbs }}</p>
   </article>
-  <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-    <p class="text-sm text-slate-500">Documentos publicados en Silver</p>
-    <p class="mt-2 text-3xl font-semibold text-ink">{{ kpis.published_docs }}</p>
+  <article class="bg-porvenir-white rounded-2xl border border-porvenir-line p-5 shadow-sm">
+    <p class="text-sm text-porvenir-body">Documentos publicados en Silver</p>
+    <p class="mt-2 text-3xl font-semibold text-porvenir-green">{{ kpis.published_docs }}</p>
   </article>
-  <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-    <p class="text-sm text-slate-500">Score promedio de salud</p>
-    <p class="mt-2 text-3xl font-semibold text-ink">{{ kpis.avg_health }}</p>
+  <article class="bg-porvenir-white rounded-2xl border border-porvenir-line p-5 shadow-sm">
+    <p class="text-sm text-porvenir-body">Score promedio de salud</p>
+    <p class="mt-2 text-3xl font-semibold text-porvenir-green">{{ kpis.avg_health }}</p>
   </article>
-  <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-    <p class="text-sm text-slate-500">Documentos próximos a vencer</p>
-    <p class="mt-2 text-3xl font-semibold text-amber-600">{{ kpis.expiring_docs }}</p>
+  <article class="bg-porvenir-white rounded-2xl border border-porvenir-line p-5 shadow-sm">
+    <p class="text-sm text-porvenir-body">Documentos próximos a vencer</p>
+    <p class="mt-2 text-3xl font-semibold text-porvenir-dark">{{ kpis.expiring_docs }}</p>
+    <span class="mt-2 inline-block h-1 w-10 rounded-full bg-porvenir-yellow" aria-hidden="true"></span>
   </article>
 </div>

@@ -1,12 +1,12 @@
-<section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+<section class="bg-porvenir-white rounded-2xl border border-porvenir-line p-6 shadow-sm space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
-      <p class="text-sm text-slate-500">Score de Salud</p>
-      <p class="text-4xl font-semibold">{{ report.score }}<span class="text-lg text-slate-400">/100</span></p>
+      <p class="text-sm text-porvenir-body">Score de Salud</p>
+      <p class="text-4xl font-semibold text-porvenir-green">{{ report.score }}<span class="text-lg text-porvenir-body">/100</span></p>
     </div>
     <div class="flex items-center gap-3">
-      <span class="h-4 w-4 rounded-full {% if report.traffic_light == 'green' %}bg-emerald-500{% elif report.traffic_light == 'yellow' %}bg-amber-400{% else %}bg-rose-500{% endif %}"></span>
-      <span class="font-medium">
+      <span class="h-4 w-4 rounded-full {% if report.traffic_light == 'green' %}bg-porvenir-leaf{% elif report.traffic_light == 'yellow' %}bg-porvenir-yellow{% else %}bg-porvenir-orange{% endif %}"></span>
+      <span class="font-medium text-porvenir-dark">
         {% if report.traffic_light == "green" %}Verde · listo para RAG
         {% elif report.traffic_light == "yellow" %}Amarillo · requiere mejoras
         {% else %}Rojo · no apto todavía{% endif %}
@@ -15,19 +15,19 @@
   </div>
 
   <div>
-    <h3 class="font-semibold mb-3">Hallazgos</h3>
+    <h3 class="font-semibold text-porvenir-green mb-3">Hallazgos</h3>
     <ul class="space-y-2">
       {% for finding in report.findings %}
-      <li class="rounded-lg border px-4 py-3 {% if finding.severity == 'critical' %}border-rose-200 bg-rose-50{% else %}border-amber-200 bg-amber-50{% endif %}">
-        <p class="font-medium">{{ finding.message }}</p>
-        <p class="text-sm text-slate-600">{{ finding.hint }} · penalización {{ finding.penalty }}</p>
+      <li class="rounded-lg border px-4 py-3 {% if finding.severity == 'critical' %}border-porvenir-orange bg-porvenir-wash{% else %}border-porvenir-yellow bg-porvenir-wash{% endif %}">
+        <p class="font-medium text-porvenir-dark">{{ finding.message }}</p>
+        <p class="text-sm text-porvenir-body">{{ finding.hint }} · penalización {{ finding.penalty }}</p>
       </li>
       {% else %}
-      <li class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3">No se detectaron hallazgos. El documento cumple las reglas actuales.</li>
+      <li class="rounded-lg border border-porvenir-leaf bg-porvenir-surface px-4 py-3 text-porvenir-green">No se detectaron hallazgos. El documento cumple las reglas actuales.</li>
       {% endfor %}
     </ul>
     {% if report.has_critical_errors %}
-    <p class="mt-3 text-sm text-rose-700">Hay errores críticos: la publicación permanece bloqueada hasta corregirlos.</p>
+    <p class="mt-3 text-sm text-porvenir-dark">Hay errores críticos: la publicación permanece bloqueada hasta corregirlos.</p>
     {% endif %}
   </div>
 

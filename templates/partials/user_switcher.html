@@ -1,6 +1,6 @@
 <form method="post" action="/session/simulate" class="space-y-2 text-sm">
-  <label for="simulated_email" class="block text-slate-300">Simular vista de usuario</label>
-  <select id="simulated_email" name="simulated_email" class="w-full rounded-md bg-white text-slate-800 px-2 py-1.5">
+  <label for="simulated_email" class="block text-porvenir-body">Simular vista de usuario</label>
+  <select id="simulated_email" name="simulated_email" class="w-full rounded-md border border-porvenir-line bg-porvenir-white text-porvenir-dark px-2 py-1.5">
     <option value="{{ user.actor_email }}">Vista real ({{ user.actor_email }})</option>
     {% for item in simulation_users %}
     <option value="{{ item.email }}" {% if item.email == user.effective_email %}selected{% endif %}>
@@ -8,6 +8,6 @@
     </option>
     {% endfor %}
   </select>
-  <button type="submit" class="w-full rounded-md bg-teal-600 hover:bg-teal-500 px-3 py-1.5 font-medium">Aplicar vista</button>
-  <p class="text-xs text-slate-400">Úsalo para demostrar el acceso federado de María frente al Admin.</p>
+  <button type="submit" class="w-full rounded-md bg-porvenir-orange hover:bg-porvenir-orange-hover px-3 py-1.5 font-medium text-porvenir-green">Aplicar vista</button>
+  <p class="text-xs text-porvenir-body">Úsalo para demostrar el acceso federado de María frente al Admin.</p>
 </form>
