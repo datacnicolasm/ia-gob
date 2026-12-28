@@ -1,0 +1,15 @@
+<div class="border-t border-slate-700 bg-slate-900">
+  <form method="post" action="/session/simulate" class="max-w-7xl mx-auto px-6 py-3 flex flex-wrap items-center gap-3 text-sm">
+    <label for="simulated_email" class="text-slate-300">Simular vista de usuario</label>
+    <select id="simulated_email" name="simulated_email" class="rounded-md bg-white text-slate-800 px-3 py-1.5">
+      <option value="{{ user.actor_email }}">Vista real ({{ user.actor_email }})</option>
+      {% for item in simulation_users %}
+      <option value="{{ item.email }}" {% if item.email == user.effective_email %}selected{% endif %}>
+        {{ item.display_name }} · {{ item.email }}
+      </option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="rounded-md bg-teal-600 hover:bg-teal-500 px-3 py-1.5 font-medium">Aplicar vista</button>
+    <span class="text-slate-400">Úsalo para demostrar el acceso federado de María frente al Admin.</span>
+  </form>
+</div>

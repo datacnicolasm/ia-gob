@@ -1,0 +1,66 @@
+---
+alwaysApply: true
+---
+# Contexto del Proyecto
+Estás construyendo una **Plataforma Corporativa de Gobierno de Bases de Conocimiento para RAG (KnowledgeOps Platform)** diseñada **desde el origen para desplegarse en Databricks Apps** (runtime Python con `uvicorn`), con soporte dual para ejecución local en desarrollo.
+
+- **Stack obligatorio:** FastAPI + Jinja2 + HTMX + Tailwind CSS (CDN). NO uses Streamlit, React, Node.js ni npm.
+- **Almacenamiento:** Unity Catalog Volumes (`/Volumes/...`) siguiendo esquema Medallion (`bronze/`, `silver/`, `gold/`, `evidences/`).
+- **Seguridad y RBAC:** SQLite almacenado en Volume (sin modo WAL, con `timeout=15`) para grupos, miembros y permisos granulares por base de conocimiento (`kb_id`).
+- **IA:** Databricks Foundation Model API (cliente compatible con OpenAI) para explicar hallazgos y sugerir mejoras.
+
+---
+
+# 1. Idioma y Nomenclatura
+- **Código en inglés:** Nombres de archivos, carpetas, clases, funciones, métodos, variables, constantes, parámetros, tablas y columnas de base de datos, y rutas/endpoints técnicos.
+- **Documentación y UI en español:**
+  - Todos los **docstrings**, **comentarios técnicos** en línea y explicaciones de lógica de negocio deben ir en **español**.
+  - Todos los **textos visibles para el usuario** (títulos, botones, etiquetas, mensajes de error, reportes de validación y prompts del agente explicador) deben ir en **español**.
+- **Convenciones:** `snake_case` para variables/funciones/módulos, `PascalCase` para clases/modelos Pydantic, `UPPER_SNAKE_CASE` para constantes.
+
+---
+
+# 2. Modularidad y Tamaño de Archivos (ESTRICTO)
+- **Prohibidos los archivos monolíticos.** Ningún archivo Python (`.py`) debe superar aproximadamente las **200–250 líneas**; si crece más, divídelo en módulos con una sola responsabilidad.
+- **Funciones pequeñas y legibles:** Cada función debe hacer una sola cosa bien hecha, idealmente de menos de **40–50 líneas**, con nombres autoexplicativos y retornos tempranos (*early returns*) para evitar anidaciones profundas.
+- **Separación estricta de capas:**
+  - `src/routers/` o `src/main.py`: Solo manejo de peticiones HTTP, validación de permisos (`Depends`) y renderizado de plantillas Jinja2/HTMX. **No pongas lógica de negocio ni SQL aquí.**
+  - `src/config.py`: Única fuente de configuración y variables de entorno (usando `os.getenv`). **Prohibido quemar rutas, correos o secretos** en otros archivos.
+  - `src/db.py`: Acceso a SQLite (conexiones cortas, cierre seguro con `with`, consultas parametrizadas).
+  - `src/auth.py`: Identificación del usuario vía header `X-Forwarded-Email` (o `DEV_USER_EMAIL` en local) y validación de permisos RBAC.
+  - `src/volume_io.py`: Lectura/escritura segura en Unity Catalog Volumes (o `./local_volumes/` en local) y cálculo de `sha256`.
+  - `src/validator.py`: Reglas determinísticas de calidad y cálculo de Score de Salud (0–100).
+  - `src/chunker_preview.py`: Simulación de fragmentación (*chunking*) para vista previa.
+  - `src/agent_explainer.py`: Integración con Databricks Foundation Model API y fallback limpio en local.
+- **Plantillas HTML limpias:** Usa herencia con `templates/base.html` y fragmentos pequeños en `templates/partials/` para las actualizaciones parciales de HTMX. No pongas lógica compleja ni estilos largos incrustados en las vistas.
+
+---
+
+# 3. Estándares de Legibilidad y Calidad de Código
+- **Type hints obligatorios** en todas las firmas de funciones y métodos (`def get_user_kbs(user_email: str) -> list[dict]:`).
+- **Docstrings claros en español** en cada módulo, clase y función pública explicando *qué hace*, parámetros clave y qué retorna.
+- **Comentarios útiles, no obvios:** Explica el *por qué* de una decisión técnica (ej. por qué no se usa WAL en SQLite sobre Volumes), no repitas literalmente lo que dice la línea de código.
+- **Manejo explícito de errores:** Nunca uses `except: pass`. Captura excepciones específicas, registra el error con `logging` y devuelve mensajes comprensibles en español al usuario.
+- **Seguridad básica:**
+  - Consultas SQL siempre parametrizadas (`?`).
+  - Validar rutas de archivos (`Path.resolve()`) para evitar *path traversal* al leer o escribir en Volumes.
+  - Nunca subir ni referenciar credenciales en texto plano en `app.yaml` o el repositorio; usar variables de entorno / Databricks Secrets.
+
+---
+
+# 4. Reglas Específicas para Databricks Apps
+- **Servidor:** Debe arrancar siempre con `uvicorn src.main:app --host 0.0.0.0 --port 8000` (definido en `app.yaml`).
+- **Entorno efímero:** Asume que el disco local del contenedor se borra en cada reinicio o redespliegue. Todo estado persistente (SQLite y archivos Bronze/Silver/Gold) debe escribirse en la ruta configurada del **Unity Catalog Volume**.
+- **SQLite en la nube:**
+  - Nunca activar `PRAGMA journal_mode=WAL` sobre Volumes de nube.
+  - Usar siempre `timeout=15` y cerrar la conexión inmediatamente después de cada operación.
+  - No mantener conexiones globales abiertas.
+- **Autenticación nativa:** No crear pantallas de login con contraseña ni sesiones propias de credenciales. Leer siempre la identidad desde el header HTTP `X-Forwarded-Email` que inyecta Databricks Apps (con fallback controlado a `DEV_USER_EMAIL` únicamente cuando `APP_ENV=local`).
+- **Dependencias mínimas:** Mantener `requirements.txt` limpio, solo con librerías necesarias y versiones compatibles con Python de Databricks Apps.
+
+---
+
+# 5. Forma de Trabajo del Asistente (Cursor)
+- Antes de crear o modificar varios archivos, resume brevemente el plan de cambios.
+- Al editar un archivo existente, **no borres docstrings ni comentarios en español** que ya existan y no hagas refactors masivos fuera de lo que se te pidió.
+- Cuando agregues una funcionalidad nueva, incluye un manejo de error claro y verifica que no rompa la ejecución en modo local ni en Databricks Apps.

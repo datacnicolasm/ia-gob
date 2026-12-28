@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dashboard de gobierno{% endblock %}
+{% block content %}
+<section class="mb-8">
+  <h1 class="text-3xl font-semibold text-ink">Dashboard ejecutivo de gobierno</h1>
+  <p class="mt-2 text-slate-600">Salud, publicación y vencimientos de las bases de conocimiento que puedes ver.</p>
+</section>
+{% include "partials/kpi_cards.html" %}
+<section class="mt-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+  <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+    <h2 class="text-lg font-semibold">Bases de conocimiento</h2>
+    <p class="text-sm text-slate-500">{{ kbs|length }} visible(s) para esta vista</p>
+  </div>
+  {% include "partials/kb_table.html" %}
+</section>
+{% endblock %}

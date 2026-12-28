@@ -1,0 +1,21 @@
+command:
+  - uvicorn
+  - src.main:app
+  - --host
+  - 0.0.0.0
+  - --port
+  - "8000"
+
+env:
+  - name: APP_ENV
+    value: databricks
+  - name: VOLUME_BASE_PATH
+    valueFrom: knowledgeops-volume
+  - name: EXPLAINER_MODE
+    value: heuristic
+  - name: BOOTSTRAP_ADMIN_EMAIL
+    value: admin@empresa.com
+
+health_check:
+  path: /health
+  timeout_seconds: 60

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}KnowledgeOps Platform{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#0f172a",
+            brand: "#0f766e",
+            sand: "#f8fafc"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-sand text-slate-800 min-h-screen">
+  <header class="bg-ink text-white">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-teal-300">Gobierno de conocimiento RAG</p>
+        <a href="/" class="text-xl font-semibold">KnowledgeOps Platform</a>
+      </div>
+      <nav class="flex items-center gap-4 text-sm">
+        <a href="/" class="hover:text-teal-300">Dashboard</a>
+        <a href="/audit" class="hover:text-teal-300">Auditoría</a>
+        {% if user.role == "admin" %}
+        <a href="/admin" class="hover:text-teal-300">Administración</a>
+        {% endif %}
+      </nav>
+      <div class="text-right text-sm">
+        <p class="font-medium">{{ user.display_name }}</p>
+        <p class="text-slate-300">{{ user.effective_email }} · {{ user.role }}</p>
+        {% if user.is_simulating %}
+        <p class="text-amber-300 text-xs">Vista simulada · actor {{ user.actor_email }}</p>
+        {% endif %}
+      </div>
+    </div>
+    {% if user.can_simulate %}
+      {% include "partials/user_switcher.html" %}
+    {% endif %}
+  </header>
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
