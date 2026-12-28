@@ -10,11 +10,11 @@ env:
   - name: APP_ENV
     value: databricks
   - name: VOLUME_BASE_PATH
-    valueFrom: knowledgeops-volume
+    valueFrom: ia-gob
   - name: EXPLAINER_MODE
     value: heuristic
   - name: BOOTSTRAP_ADMIN_EMAIL
-    value: admin@empresa.com
+    value: anicolas.munoz@outlook.com
 
 health_check:
   path: /health
