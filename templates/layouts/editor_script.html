@@ -1,0 +1,16 @@
+{# El editor crece con el Markdown para que la primera línea no quede recortada ni desplazada. #}
+<script>
+  (function () {
+    const editor = document.getElementById("body");
+    if (!editor) return;
+
+    function fitEditor() {
+      editor.style.height = "auto";
+      editor.style.height = Math.max(editor.scrollHeight, 448) + "px";
+    }
+
+    fitEditor();
+    editor.scrollTop = 0;
+    editor.addEventListener("input", fitEditor);
+  })();
+</script>
