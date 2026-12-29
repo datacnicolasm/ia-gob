@@ -1,31 +1,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/htmx.org@2.0.4"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          porvenir: {
-            orange: "#FC802A",
-            "orange-hover": "#FB6903",
-            yellow: "#FABC2D",
-            wash: "#FEF4DC",
-            green: "#3E6A27",
-            mid: "#517C13",
-            leaf: "#8BAF43",
-            white: "#FFFFFF",
-            surface: "#FAFAFA",
-            line: "#E9E9E9",
-            body: "#565656",
-            dark: "#404040"
-          }
-        }
-      }
-    }
-  }
-</script>
+<script src="{{ static_url('htmx-2.0.4.min.js') }}"></script>
 <script>
   try {
     if (localStorage.getItem("knowledgeops.sidebarCollapsed") === "true") {
@@ -57,3 +32,5 @@
     resize: none;
   }
 </style>
+{# Va después de <style>: a igual especificidad, las utilidades de Tailwind deben ganar. #}
+<link rel="stylesheet" href="{{ static_url('app.css') }}">

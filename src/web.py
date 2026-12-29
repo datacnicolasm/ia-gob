@@ -2,13 +2,28 @@
 
 from __future__ import annotations
 
+import hashlib
+
 from fastapi import Request
 from fastapi.templating import Jinja2Templates
 
 from src.auth import UserContext, list_simulation_users
-from src.config import APP_VERSION, TEMPLATES_DIR
+from src.config import APP_VERSION, STATIC_DIR, TEMPLATES_DIR
 
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+
+
+def static_url(filename: str) -> str:
+    """Devuelve la URL de un archivo estático con una versión según su contenido.
+
+    La versión cambia con el archivo: así el navegador no reutiliza una copia
+    anterior después de un redespliegue.
+    """
+    digest = hashlib.sha256((STATIC_DIR / filename).read_bytes()).hexdigest()
+    return f"/static/{filename}?v={digest[:12]}"
+
+
+templates.env.globals["static_url"] = static_url
 
 
 def render_page(
