@@ -1,0 +1,59 @@
+{% extends "layouts/base.html" %}
+{% block title %}Estudio de curación · {{ kb.display_name }}{% endblock %}
+{% block main_wrap %}w-full px-4 py-4 lg:px-6{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+  <div class="order-2 min-w-0 max-w-full space-y-4 lg:order-1">
+    {% include "components/editor_header.html" %}
+
+    <form id="editor-form" class="space-y-4">
+      <input type="hidden" name="doc_id" value="{{ selected_id }}">
+      {% include "components/editor_metadata.html" %}
+
+      <section class="min-w-0 overflow-hidden rounded-2xl border border-porvenir-line bg-porvenir-white shadow-sm">
+        <div class="min-w-0 border-b border-porvenir-line px-5 py-3">
+          <h2 class="text-sm font-medium text-porvenir-green">Documento</h2>
+          <p class="mt-1 text-xs leading-5 text-porvenir-body">Lee y edita el Markdown antes de validar.</p>
+        </div>
+        <label class="sr-only" for="body">Contenido del documento</label>
+        <textarea id="body" name="body" rows="16" class="studio-editor w-full border-0 bg-transparent px-5 py-4 text-porvenir-dark outline-none">{{ body }}</textarea>
+        {% if not permissions.can_edit %}
+        <p class="border-t border-porvenir-line bg-porvenir-wash px-5 py-2 text-sm text-porvenir-dark">Esta vista es de solo lectura.</p>
+        {% endif %}
+      </section>
+
+      <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-porvenir-line bg-porvenir-white px-4 py-3 shadow-sm">
+        <button type="button" class="rounded-md bg-porvenir-orange hover:bg-porvenir-orange-hover text-porvenir-green font-medium px-4 py-2"
+          hx-post="/kb/{{ kb.kb_id }}/validate" hx-include="#editor-form" hx-target="#validation-results">
+          Validar y ver Chunks
+        </button>
+        <button type="button" class="rounded-md bg-porvenir-mid hover:bg-porvenir-green text-porvenir-white px-4 py-2"
+          hx-post="/kb/{{ kb.kb_id }}/explain" hx-include="#editor-form" hx-target="#explain-results">
+          Explicar y sugerir mejoras
+        </button>
+        {% if permissions.can_publish %}
+        <button type="button" class="rounded-md bg-porvenir-green hover:bg-porvenir-mid text-porvenir-white px-4 py-2"
+          hx-post="/kb/{{ kb.kb_id }}/publish" hx-include="#editor-form" hx-target="#publish-results">
+          Publicar en Silver
+        </button>
+        {% else %}
+        <button type="button" disabled class="rounded-md bg-porvenir-line text-porvenir-body px-4 py-2 cursor-not-allowed">
+          Publicar en Silver (sin permiso)
+        </button>
+        {% endif %}
+      </div>
+    </form>
+
+    <div id="publish-results" class="scroll-mt-4"></div>
+    <div id="validation-results" class="scroll-mt-4"></div>
+    <div id="explain-results" class="scroll-mt-4"></div>
+  </div>
+
+  <div class="order-1 lg:order-2">
+    {% include "components/editor_file_list.html" %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% include "layouts/editor_script.html" %}
+{% endblock %}

@@ -8,7 +8,7 @@ from fastapi.responses import RedirectResponse
 from src.audit import record_event
 from src.auth import get_user_context
 from src.config import SIMULATION_COOKIE_NAME
-from src.db_queries import get_user
+from src.queries.users import get_user
 
 router = APIRouter()
 

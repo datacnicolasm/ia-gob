@@ -1,0 +1,28 @@
+{% set status_labels = {
+  "draft": "Borrador",
+  "in_review": "En revisión",
+  "published": "Publicado",
+  "archived": "Archivado"
+} %}
+<header class="rounded-2xl border border-porvenir-line bg-porvenir-white px-5 py-4 shadow-sm">
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div class="min-w-0">
+      <p class="text-sm text-porvenir-mid">
+        <a href="/" class="hover:underline">Dashboard</a>
+        <span aria-hidden="true"> · </span>
+        {{ kb.display_name }}
+      </p>
+      <h1 class="mt-1 truncate text-2xl font-semibold text-porvenir-green">{{ metadata.title or selected_id }}</h1>
+      <p class="mt-1 text-sm text-porvenir-body">{{ selected_id }} · estudio de curación</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="rounded-full bg-porvenir-surface px-3 py-1 text-sm text-porvenir-dark">{{ status_labels.get(metadata.status, metadata.status or "Sin estado") }}</span>
+      {% if selected %}
+      <span class="inline-flex items-center gap-2 rounded-full bg-porvenir-wash px-3 py-1 text-sm text-porvenir-dark">
+        <span class="h-2.5 w-2.5 rounded-full {% if selected.traffic_light == 'green' %}bg-porvenir-leaf{% elif selected.traffic_light == 'yellow' %}bg-porvenir-yellow{% else %}bg-porvenir-orange{% endif %}"></span>
+        Salud {{ selected.score }}/100
+      </span>
+      {% endif %}
+    </div>
+  </div>
+</header>

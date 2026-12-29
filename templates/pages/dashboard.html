@@ -1,0 +1,16 @@
+{% extends "layouts/base.html" %}
+{% block title %}Dashboard de gobierno{% endblock %}
+{% block content %}
+<section class="mb-8">
+  <h1 class="text-3xl font-semibold text-porvenir-green">Dashboard ejecutivo de gobierno</h1>
+  <p class="mt-2 text-porvenir-body">Salud, publicación y vencimientos de las bases de conocimiento que puedes ver.</p>
+</section>
+{% include "components/kpi_cards.html" %}
+<section class="mt-8 bg-porvenir-white rounded-2xl shadow-sm border border-porvenir-line overflow-hidden">
+  <div class="px-6 py-4 border-b border-porvenir-line flex items-center justify-between">
+    <h2 class="text-lg font-semibold text-porvenir-green">Bases de conocimiento</h2>
+    <p class="text-sm text-porvenir-body">{{ kbs|length }} visible(s) para esta vista</p>
+  </div>
+  {% include "components/kb_table.html" %}
+</section>
+{% endblock %}

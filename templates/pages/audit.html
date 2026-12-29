@@ -1,0 +1,33 @@
+{% extends "layouts/base.html" %}
+{% block title %}Auditoría{% endblock %}
+{% block content %}
+{% set action_labels = {
+  "seed": "Carga inicial",
+  "simulate": "Simulación de vista",
+  "validate": "Validación",
+  "explain": "Explicación",
+  "publish": "Publicación",
+  "create_user": "Alta de usuario",
+  "assign_member": "Asignación a grupo",
+  "update_permissions": "Cambio de permisos"
+} %}
+<section class="mb-6">
+  <h1 class="text-3xl font-semibold text-porvenir-green">Trazabilidad y auditoría</h1>
+  <p class="mt-2 text-porvenir-body">Quién creó, validó o publicó cada documento, cuándo y con qué score.</p>
+</section>
+<section class="bg-porvenir-white rounded-2xl border border-porvenir-line divide-y divide-porvenir-line">
+  {% for event in events %}
+  <article class="px-6 py-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="font-medium text-porvenir-green">{{ action_labels.get(event.action, event.action) }}</p>
+      <p class="text-sm text-porvenir-body">{{ event.occurred_at }}</p>
+    </div>
+    <p class="text-sm text-porvenir-body mt-1">Actor {{ event.actor_email }} · vista {{ event.effective_email }}</p>
+    <p class="text-sm text-porvenir-body">{{ event.kb_id or "—" }} / {{ event.document_id or "—" }} · score {{ event.health_score if event.health_score is not none else "—" }}</p>
+    <p class="text-sm text-porvenir-body mt-1">{{ event.detail }}</p>
+  </article>
+  {% else %}
+  <p class="px-6 py-8 text-center text-porvenir-body">Todavía no hay eventos de auditoría.</p>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -3,16 +3,15 @@
 from __future__ import annotations
 
 from src.audit import record_event
-from src.db_queries import (
+from src.queries.catalog import list_registry
+from src.queries.rbac import (
     add_group_member,
     list_group_members,
     list_groups,
     list_permissions,
-    list_registry,
-    list_users,
     upsert_permission,
-    upsert_user,
 )
+from src.queries.users import list_users, upsert_user
 from src.documents import utc_now_iso
 
 

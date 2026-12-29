@@ -1,0 +1,41 @@
+{% extends "layouts/base.html" %}
+{% block title %}Administración de permisos{% endblock %}
+{% block content %}
+<section class="mb-6">
+  <h1 class="text-3xl font-semibold text-porvenir-green">Administración de permisos</h1>
+  <p class="mt-2 text-porvenir-body">Crea usuarios, asígnalos a grupos y habilita lectura, edición o publicación en vivo.</p>
+</section>
+
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
+  <form method="post" action="/admin/users" class="bg-porvenir-white rounded-2xl border border-porvenir-line p-6 space-y-3">
+    <h2 class="font-semibold text-porvenir-green">Crear o actualizar usuario</h2>
+    <input name="email" placeholder="correo@empresa.com" class="w-full rounded-md border border-porvenir-line px-3 py-2" required>
+    <input name="display_name" placeholder="Nombre visible" class="w-full rounded-md border border-porvenir-line px-3 py-2" required>
+    <select name="role" class="w-full rounded-md border border-porvenir-line px-3 py-2">
+      <option value="member">member</option>
+      <option value="admin">admin</option>
+    </select>
+    <button class="rounded-md bg-porvenir-orange hover:bg-porvenir-orange-hover text-porvenir-green font-medium px-4 py-2">Guardar usuario</button>
+  </form>
+
+  <form class="bg-porvenir-white rounded-2xl border border-porvenir-line p-6 space-y-3"
+        hx-post="/admin/members" hx-target="#permission-matrix">
+    <h2 class="font-semibold text-porvenir-green">Asignar usuario a grupo</h2>
+    <select name="user_email" class="w-full rounded-md border border-porvenir-line px-3 py-2">
+      {% for item in users %}
+      <option value="{{ item.email }}">{{ item.display_name }} · {{ item.email }}</option>
+      {% endfor %}
+    </select>
+    <select name="group_id" class="w-full rounded-md border border-porvenir-line px-3 py-2">
+      {% for group in groups %}
+      <option value="{{ group.group_id }}">{{ group.group_name }}</option>
+      {% endfor %}
+    </select>
+    <button class="rounded-md bg-porvenir-mid hover:bg-porvenir-green text-porvenir-white px-4 py-2">Asignar</button>
+  </form>
+</div>
+
+<div id="permission-matrix">
+  {% include "components/permission_matrix.html" %}
+</div>
+{% endblock %}

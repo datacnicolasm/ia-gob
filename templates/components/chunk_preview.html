@@ -1,0 +1,17 @@
+<div>
+  <h3 class="font-semibold text-porvenir-green mb-3">Rayos X de Chunking</h3>
+  <p class="text-sm text-porvenir-body mb-3">Así quedaría fragmentado el documento para el RAG. Palabras: {{ report.word_count }}.</p>
+  <div class="space-y-3">
+    {% for chunk in report.chunks %}
+    <article class="rounded-xl border border-porvenir-line p-4">
+      <div class="flex items-center justify-between text-sm text-porvenir-body">
+        <span>Chunk {{ chunk.index }} · {{ chunk.heading }}</span>
+        <span>{{ chunk.char_count }} caracteres</span>
+      </div>
+      <p class="mt-2 text-sm text-porvenir-dark">{{ chunk.preview }}</p>
+    </article>
+    {% else %}
+    <p class="text-sm text-porvenir-body">No hay contenido suficiente para fragmentar.</p>
+    {% endfor %}
+  </div>
+</div>

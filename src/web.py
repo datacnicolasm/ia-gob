@@ -6,7 +6,7 @@ from fastapi import Request
 from fastapi.templating import Jinja2Templates
 
 from src.auth import UserContext, list_simulation_users
-from src.config import TEMPLATES_DIR
+from src.config import APP_VERSION, TEMPLATES_DIR
 
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
@@ -23,6 +23,7 @@ def render_page(
         "request": request,
         "user": user,
         "simulation_users": list_simulation_users() if user.can_simulate else [],
+        "app_version": APP_VERSION,
     }
     if extra:
         context.update(extra)

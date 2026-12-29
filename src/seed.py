@@ -25,7 +25,7 @@ from src.config import (
     SEED_MARIA_NAME,
 )
 from src.db import database_has_seed, initialize_schema
-from src.db_queries import (
+from src.queries.seed import (
     insert_seed_statements,
     seed_group,
     seed_kb,

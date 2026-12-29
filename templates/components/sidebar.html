@@ -1,0 +1,8 @@
+{# Chrome lateral: marca, menú, identidad y versión. El colapso y el drawer los controla el layout. #}
+<aside id="app-sidebar"
+       class="app-sidebar fixed inset-y-0 left-0 z-50 flex flex-col border-r border-porvenir-line bg-porvenir-white text-porvenir-body md:sticky md:top-0 md:z-30 md:h-screen"
+       aria-label="Navegación principal">
+  {% include "components/sidebar_brand.html" %}
+  {% include "components/sidebar_nav.html" %}
+  {% include "components/sidebar_user.html" %}
+</aside>

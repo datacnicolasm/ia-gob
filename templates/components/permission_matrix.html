@@ -1,9 +1,9 @@
-<section class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-  <div class="px-6 py-4 border-b border-slate-100">
-    <h2 class="font-semibold">Matriz de permisos por grupo y base</h2>
+<section class="bg-porvenir-white rounded-2xl border border-porvenir-line overflow-hidden">
+  <div class="px-6 py-4 border-b border-porvenir-line">
+    <h2 class="font-semibold text-porvenir-green">Matriz de permisos por grupo y base</h2>
   </div>
-  <div class="divide-y divide-slate-100">
-    <div class="hidden md:grid grid-cols-6 gap-3 px-6 py-3 bg-slate-50 text-sm text-slate-500">
+  <div class="divide-y divide-porvenir-line">
+    <div class="hidden md:grid grid-cols-6 gap-3 px-6 py-3 bg-porvenir-surface text-sm text-porvenir-body">
       <span>Grupo</span>
       <span>Base</span>
       <span>Leer</span>
@@ -20,14 +20,14 @@
       <label class="flex items-center gap-2"><input type="checkbox" name="can_read" value="1" {% if row.can_read %}checked{% endif %}> Leer</label>
       <label class="flex items-center gap-2"><input type="checkbox" name="can_edit" value="1" {% if row.can_edit %}checked{% endif %}> Editar</label>
       <label class="flex items-center gap-2"><input type="checkbox" name="can_publish" value="1" {% if row.can_publish %}checked{% endif %}> Publicar</label>
-      <button class="text-teal-700 font-medium text-left">Guardar</button>
+      <button class="text-porvenir-mid font-medium text-left">Guardar</button>
     </form>
     {% endfor %}
   </div>
 </section>
 {% if members is defined %}
-<section class="bg-white rounded-2xl border border-slate-200 p-6 mt-6">
-  <h2 class="font-semibold mb-3">Membresías actuales</h2>
+<section class="bg-porvenir-white rounded-2xl border border-porvenir-line p-6 mt-6">
+  <h2 class="font-semibold text-porvenir-green mb-3">Membresías actuales</h2>
   <ul class="text-sm space-y-1">
     {% for member in members %}
     <li>{{ member.display_name }} · {{ member.group_name }}</li>

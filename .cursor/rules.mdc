@@ -32,7 +32,7 @@ Estás construyendo una **Plataforma Corporativa de Gobierno de Bases de Conocim
   - `src/validator.py`: Reglas determinísticas de calidad y cálculo de Score de Salud (0–100).
   - `src/chunker_preview.py`: Simulación de fragmentación (*chunking*) para vista previa.
   - `src/agent_explainer.py`: Integración con Databricks Foundation Model API y fallback limpio en local.
-- **Plantillas HTML limpias:** Usa herencia con `templates/base.html` y fragmentos pequeños en `templates/partials/` para las actualizaciones parciales de HTMX. No pongas lógica compleja ni estilos largos incrustados en las vistas.
+- **Plantillas HTML limpias:** El shell vive en `templates/layouts/`, cada pantalla en `templates/pages/` y las piezas reutilizables en `templates/components/`. Las páginas extienden `layouts/base.html`. No pongas lógica compleja ni estilos largos incrustados en las vistas.
 
 ---
 
