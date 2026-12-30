@@ -4,7 +4,8 @@ alwaysApply: true
 # Contexto del Proyecto
 Estás construyendo una **Plataforma Corporativa de Gobierno de Bases de Conocimiento para RAG (KnowledgeOps Platform)** diseñada **desde el origen para desplegarse en Databricks Apps** (runtime Python con `uvicorn`), con soporte dual para ejecución local en desarrollo.
 
-- **Stack obligatorio:** FastAPI + Jinja2 + HTMX + Tailwind CSS (CDN). NO uses Streamlit, React, Node.js ni npm.
+- **Stack obligatorio:** FastAPI + Jinja2 + HTMX + Tailwind CSS compilado. NO uses Streamlit, React, Node.js ni npm.
+- **Sin recursos externos:** Las páginas no cargan nada de otros dominios (CDN, fuentes, íconos). CSS y JavaScript se sirven desde `static/`.
 - **Almacenamiento:** Unity Catalog Volumes (`/Volumes/...`) siguiendo esquema Medallion (`bronze/`, `silver/`, `gold/`, `evidences/`).
 - **Seguridad y RBAC:** SQLite almacenado en Volume (sin modo WAL, con `timeout=15`) para grupos, miembros y permisos granulares por base de conocimiento (`kb_id`).
 - **IA:** Databricks Foundation Model API (cliente compatible con OpenAI) para explicar hallazgos y sugerir mejoras.
@@ -33,6 +34,7 @@ Estás construyendo una **Plataforma Corporativa de Gobierno de Bases de Conocim
   - `src/chunker_preview.py`: Simulación de fragmentación (*chunking*) para vista previa.
   - `src/agent_explainer.py`: Integración con Databricks Foundation Model API y fallback limpio en local.
 - **Plantillas HTML limpias:** El shell vive en `templates/layouts/`, cada pantalla en `templates/pages/` y las piezas reutilizables en `templates/components/`. Las páginas extienden `layouts/base.html`. No pongas lógica compleja ni estilos largos incrustados en las vistas.
+- **Estilos:** Si cambias clases de Tailwind en plantillas, scripts o Python, ejecuta `python scripts/build_css.py` y sube `static/app.css`. No lo edites a mano. Escribe los nombres de clase completos; Tailwind no detecta los que se arman por partes (`"bg-" + color`). La paleta vive en `styles/tailwind.config.js`.
 
 ---
 

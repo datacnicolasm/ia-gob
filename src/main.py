@@ -6,8 +6,9 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 
-from src.config import APP_VERSION
+from src.config import APP_VERSION, STATIC_DIR
 from src.http_errors import http_exception_handler
 from src.routers import admin, audit, dashboard, editor, session
 from src.seed import seed_if_needed
@@ -25,6 +26,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="KnowledgeOps Platform", version=APP_VERSION, lifespan=lifespan)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.include_router(dashboard.router)
 app.include_router(session.router)
 app.include_router(editor.router)

@@ -29,13 +29,23 @@ Usuarios de demostración:
 - `maria@empresa.com` — grupo RRHH; puede leer y editar `rag_rrhh` (publicar se habilita en vivo desde Administración)
 - `carlos@empresa.com` — grupo Inversiones; opera `rag_inversiones`
 
+## Estilos
+
+La app sirve su propio CSS y HTMX desde `static/`; las páginas no cargan nada de otros dominios. Si cambias clases de Tailwind, recompila y sube `static/app.css` al repositorio:
+
+```bash
+python scripts/build_css.py          # agrega --watch para recompilar al guardar
+```
+
+La primera vez descarga el binario de Tailwind en `.tools/` (fuera de Git). No usa Node.js ni npm, y la app desplegada no lo necesita. La paleta está en `styles/tailwind.config.js`.
+
 ## Despliegue en Databricks Apps
 
 1. Crea un Volume en Unity Catalog y anota `/Volumes/<catalog>/<schema>/<volume>`.
 2. Crea la Databricks App y adjunta el Volume como recurso con clave `knowledgeops-volume` y permiso **Can read and write**.
 3. En `app.yaml`, cambia `BOOTSTRAP_ADMIN_EMAIL` por el correo Databricks de quien presentará la demo.
-4. Despliega el código (`databricks apps deploy` o la UI) incluyendo `app.yaml` y `requirements.txt`.
-5. Verifica `GET /health`, el seed automático en el Volume y el dashboard.
+4. Despliega el código (`databricks apps deploy` o la UI) incluyendo `app.yaml`, `requirements.txt` y `static/`.
+5. Verifica `GET /health`, que `/static/app.css` responda, el seed automático en el Volume y el dashboard.
 
 La identidad llega por el header `X-Forwarded-Email`. El estado persistente (SQLite y Medallion) vive solo en el Volume.
 
